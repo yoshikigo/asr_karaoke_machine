@@ -2,6 +2,33 @@
 
 Paste a YouTube link and get a karaoke track: vocals removed, lyrics highlighted word by word, key changes, romanization, guitar chords, and a queue that pauses when nobody is singing. Everything runs on one self-hosted Linux box with a GPU.
 
+## AI workflow
+
+```mermaid
+flowchart TD
+    URL["YouTube link"]:::person --> DL["yt-dlp downloads audio"]:::code
+    DL --> SEP["Demucs separates<br/>vocals and backing track"]:::local
+    SEP --> LRC{"Synced lyrics<br/>on LRCLIB?"}:::code
+    LRC -- "no" --> LANG{"Detect language"}:::local
+    LANG -- "Mandarin, Cantonese" --> BR["Breeze-ASR-25"]:::local
+    LANG -- "other" --> WH["Whisper large-v3"]:::local
+    LRC -- "yes" --> AL["Align lyrics to vocals<br/>whole song, then word by word"]:::code
+    BR --> AL
+    WH --> AL
+    AL --> SC{"Better score<br/>than before?"}:::code
+    SC -- "yes" --> OUT["Karaoke player<br/>word-by-word highlight"]:::person
+    SC -- "no, keep original timing" --> OUT
+    SEP -- "backing track" --> CH["Chord recognition<br/>and key change"]:::code
+    CH --> OUT
+
+    classDef local fill:#d9f2e3,stroke:#1a7f4b,color:#0b2e1c
+    classDef claude fill:#fde3d3,stroke:#c4562a,color:#4a1d0a
+    classDef person fill:#dbe9ff,stroke:#2f6fdb,color:#0c2450
+    classDef code fill:#eceff3,stroke:#6b7685,color:#1c232c
+```
+
+Green = local model · blue = person · grey = code or data
+
 **What the pipeline does**
 
 - **Source separation:** Demucs splits vocals and backing track, and falls back to CPU when the GPU runs out of memory.
