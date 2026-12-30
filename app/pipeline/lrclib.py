@@ -98,7 +98,7 @@ def search(base: str, track: str | None, artist: str | None, raw_title: str | No
     alignment then moves the lyrics onto the guide vocal."""
     own = client is None
     client = client or httpx.Client(timeout=20, headers={
-        "User-Agent": f"karaoke-homelab/{VERSION} (+https://github.com/yoshikigo/asr_karaoke_machaine)"})
+        "User-Agent": f"karaoke-homelab/{VERSION} (+https://github.com/yoshikigo/asr_karaoke_machine)"})
     try:
         queries = []
         if track:

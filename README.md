@@ -268,3 +268,9 @@ Prometheus（選配）：`/metrics` 需要登入 cookie，若要 scrape 請另�
 ## 10. 版權
 
 下載 YouTube 音訊並分離人聲僅供個人在家使用；網站務必維持在 Cloudflare Access 後面，不要公開分享。
+
+## 授權 License
+
+本 repo 的原始碼採用 [Apache-2.0](LICENSE)。第三方套件各自的授權不變：pykakasi、korean-romanizer 為 GPL-3.0-or-later，Unidecode 為 GPL-2.0-or-later。把它們和本程式打包成映像檔對外散布時，整體需遵守 GPL-3.0。
+
+The source code here is Apache-2.0. Some dependencies are GPL, so a container image that bundles them must be distributed under GPL-3.0 terms.
